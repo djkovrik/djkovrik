@@ -22,7 +22,7 @@
 <body>
   <main>
     <h1>BagCue Privacy Policy</h1>
-    <p class="effective-date"><strong>Effective date:</strong> November 13, 2026</p>
+    <p class="effective-date"><strong>Effective date:</strong> December 5, 2026</p>
 
     <p>
       This Privacy Policy describes how the BagCue mobile application (the “Application”), operated by
@@ -77,9 +77,10 @@
     </p>
     <p>
       Where the Application's current privacy-region result requires a choice, BagCue asks for advertising
-      consent before initializing Yandex Mobile Ads. A decline, missing or expired result, policy-version
-      mismatch, endpoint failure, or unresolved choice keeps advertising disabled without blocking the Application. BagCue does not use
-      advertising mediation, Google Mobile Ads, rewarded ads, or interstitial ads.
+      consent before initializing Yandex Mobile Ads. A current decline, an unresolved required choice, or
+      an invalid result keeps advertising disabled. If the privacy-region service is temporarily unavailable
+      and BagCue has no current region result, BagCue may request an ad and tells Yandex that consent has
+      not been given. BagCue does not use advertising mediation, Google Mobile Ads, rewarded ads, or interstitial ads.
     </p>
 
     <h3>Google Analytics for Firebase</h3>
@@ -127,7 +128,7 @@
 
     <h3>Service Provider privacy-region endpoint</h3>
     <p>
-      BagCue calls <code>https://168.222.252.178/v1/privacy/region</code> to determine whether advertising
+      BagCue calls <code>https://2.27.127.117:18443/v1/privacy/region</code> to determine whether advertising
       consent choices are required for the current network region. Like any HTTPS service, the endpoint
       receives the network information inherent in the request, including the source IP address. It returns
       only a consent-required flag, policy version, and short expiry. It does not receive user-created packing
@@ -162,10 +163,10 @@
     <p>
       When a fresh privacy-region result requires advertising consent, you can change or withdraw your
       choice in Settings under Advertising privacy by selecting Decline advertising. Once saved, this
-      choice stops new advertising requests and removes the current ad. If the privacy status is unresolved
-      or expired, ads remain off; use Refresh privacy status to obtain a fresh result. When a fresh result
-      does not require consent, no advertising choice control is shown. Core packing features remain
-      available regardless of your choice.
+      choice stops new advertising requests and removes the current ad while the choice applies. If the
+      privacy status is unresolved or expired, use Refresh privacy status to obtain a fresh result.
+      Advertising choice controls are shown when the current result requires consent. Core packing features
+      remain available regardless of your choice.
     </p>
     <p>
       You can separately disable Usage analytics in Settings. Neither declining advertising nor disabling
