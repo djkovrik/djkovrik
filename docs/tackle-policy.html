@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Tackle for Android</title>
+<style>
+:root{color-scheme:light dark;--ink:#241f2a;--paper:#fffbff;--accent:#7e295a}
+@media(prefers-color-scheme:dark){:root{--ink:#f5eaf2;--paper:#1e191f;--accent:#ffafd6}}
+body{margin:auto;padding:2rem 6% 4rem;max-width:44rem;background:var(--paper);color:var(--ink);font:1.06rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;letter-spacing:-.025em}h2{margin-top:2em;font-size:1.4rem}
+a,header strong{color:var(--accent)}a{text-underline-offset:.18em}
+header{border-bottom:1px solid currentColor;padding-bottom:1rem}li{margin:.6em 0}
+</style>
+</head>
+<body>
+<header>
+<strong>Tackle for Android</strong>
+<h1>Privacy Policy</h1>
+<p>Last updated <time datetime="2026-12-28">December 28, 2026</time></p>
+<p>This policy covers Tackle (com.sedsoftware.tackle), developed by Sergey V. Tackle is an independent third-party client and is not affiliated with or endorsed by Mastodon GmbH or Mastodon Inc.</p>
+<a href="#controls">Manage or delete data</a> · <a href="#contact">Contact the developer</a>
+</header>
+<main>
+<h2>Who handles your data?</h2>
+<p>You choose a Mastodon server. Its operator manages your account, stores your social content and sets its own rules for retention, moderation and federation. Check that server’s privacy policy before signing in. You do not need a separate Tackle account.</p>
+<p>Tackle sends requests to your server to provide the features you use. Additional services include media hosts, a notification relay and Google Firebase as described below. Tackle does not sell personal data, show its own ads or use Google Analytics for Firebase.</p>
+<h2>Signing in and using your server</h2>
+<ul>
+<li>When you enter a server address, Tackle contacts it to check its capabilities and register the client. Sign-in and registration take place through your server. An invitation code may be passed to it. Tackle receives OAuth authorization data and stores a token to act on your behalf within the permissions you grant. Enter your password only on a sign-in page you trust.</li>
+<li>To show timelines, search and keep your account up to date, the app exchanges account and post IDs, profile details, search terms, preferences, notifications and activity such as follows, votes, bookmarks, boosts and likes with your server.</li>
+<li>When you post, schedule, edit your profile or send a message, your server receives the text, selected media, descriptions, audience and related settings. Media can contain identifying details or embedded metadata. An attachment may be uploaded before you publish.</li>
+<li>Filters, mutes, blocks and moderation reports are sent to your server. Reports may include your explanation and selected posts. Moderators can review reports and may involve another server under their rules.</li>
+</ul>
+<p>Servers can distribute content to other servers according to your audience settings. Public posts may be copied or indexed. Mentions-only messages are visible to everyone mentioned and are not end-to-end encrypted. Operators of servers handling the conversation may be able to read them.</p>
+<h2>Connections and storage</h2>
+<p>Servers, media and thumbnail hosts and other services you contact can receive your IP address, request time, requested resource and technical headers. Loading media can contact a host other than your server. Translation requests may involve your server’s translation provider. Websites you open and apps you choose to share with handle data under their own policies. Providers may process data in other countries.</p>
+<p>Tackle uses HTTPS for server sign-in and the push relay. The app stores credentials, preferences, server and emoji records, temporary files and image caches on your device. These may remain until replaced or cleared. Tackle’s Android backup and device transfer rules exclude shared preferences, databases and internal app files. These rules do not erase existing backups or downloads you saved elsewhere.</p>
+<h2>Optional push notifications</h2>
+<p>Turning on push registers your device with Google Firebase Cloud Messaging (FCM). Android notification permission alone does not subscribe you. Your server receives a delivery endpoint, subscription key material and alert preferences. The relay processes an installation ID, a registration secret for authenticating requests, an FCM token, the server’s public key, a routing address, encrypted payloads and delivery metadata. Tackle does not give the relay your Mastodon access token or private decryption key.</p>
+<p>FCM routes encrypted notification data or a refresh signal to the device. Opening the generic reminder loads notifications from your server. Tackle does not include your email address or Mastodon handle in relay registration.</p>
+<p>Turning off push or logging out removes active push keys and attempts to cancel your subscription and relay registration. Until confirmed, a private retry record may keep a session hash, the delivery endpoint, relay address, random installation ID and relay secret. It contains no OAuth token, FCM token or private decryption key. Tackle retries outstanding revocation when you enable push again. Full local cleanup deletes this retry record. If removal fails, remote records may remain. There is no confirmed expiry period for abandoned relay records or backups.</p>
+<h2>Crash reports and Firebase</h2>
+<p>The Android release can store crash reports locally. Automatic crash report submission is disabled. If you choose “Send once”, all pending reports for this installation, possibly from earlier sessions, are queued for Google Firebase Crashlytics to help the developer diagnose failures. Reports may contain personal data in error messages, stack traces, app and device details, installation identifiers and session information. Choosing “Delete reports” or dismissing the prompt requests deletion of the pending reports. This cannot recall a report already sent.</p>
+<p>Firebase components, including Installations and Sessions, may process installation identifiers, app versions, device information and session events to run these services and measure stability. Google starts removing Crashlytics stack traces, extracted minidump data and associated identifiers after 90 days.</p>
+<p>During device data deletion, Tackle requests deletion of the Firebase installation ID once FCM token deletion succeeds. For Cloud Messaging, Google retains the ID until an API deletion request and removes it from live and backup systems within 180 days of that request. Logging out or disabling push alone does not start this period. Firebase may issue a new ID. See <a href="https://firebase.google.com/support/privacy">Firebase privacy and retention information</a>.</p>
+<h2 id="controls">Manage or delete data</h2>
+<p>Open your profile → App settings → Privacy &amp; Data. Links to this policy and the deletion instructions are also available before sign-in.</p>
+<ul>
+<li><strong>Clear image cache</strong> removes temporary images and keeps you signed in. Logging out ends the session and attempts to revoke access and disconnect push. Other local data may remain.</li>
+<li><strong>Delete data from this device</strong> signs you out. Tackle attempts to cancel the matching push subscription and relay registration, delete the FCM token and Firebase installation ID, discard pending crash reports and revoke OAuth access. Crashlytics does not confirm physical removal of pending reports. Tackle clears credentials, settings, cached data across accounts, private temporary files and saved access to selected files.</li>
+<li><strong>Delete Mastodon account</strong> opens your server’s deletion page in a browser. Only the server can close your account. Device cleanup leaves your server account, posts, follows and conversations intact. Other servers and recipients may retain copies after account deletion.</li>
+<li>You can request access to, correction of or deletion of support correspondence by emailing the developer. If possible, write from the same address and include the subject or approximate date. Verification may be needed. Your email address or Mastodon handle alone cannot identify a push registration, Firebase installation or crash report for deletion. Do not send passwords, tokens, installation secrets or private keys. See <a href="account-deletion.html">Account Deletion</a> for step-by-step instructions.</li>
+</ul>
+<p>Tackle saves progress flags locally to resume interrupted cleanup when you reopen the app. If requests are unconfirmed, retry online. Choosing “Finish local cleanup” discards the keys needed to retry. Remote records and unsent reports may remain. Revoke any remaining access in your server’s authorized applications settings. If local cleanup fails, retry it.</p>
+<p>Local deletion does not securely overwrite storage. Database files and a session counter may remain. It does not clear external browser sessions, Android notification permission, original or exported files, older backups, support emails or records already sent to service providers.</p>
+<h2>Children and safety</h2>
+<p>Tackle is not directed to children. Follow your server’s age rules and applicable law. Reports about posts and accounts go to server moderators. To contact the developer, choose “Report a Child Safety Concern” in Privacy &amp; Data and send the email. Do not attach harmful material. See the <a href="child-safety-standards.html">Child Safety Standards</a>.</p>
+<h2 id="contact">Contact and changes</h2>
+<p>Email Sergey V. at <a href="mailto:info@sedsoftware.com">info@sedsoftware.com</a> for privacy requests. Your email address and correspondence are used to respond to your request and kept as needed to resolve it and meet applicable legal obligations.</p>
+<p>Changes to this policy will appear on this page with a revised date.</p>
+<p><a href="account-deletion.html">Account Deletion</a> · <a href="child-safety-standards.html">Child Safety Standards</a></p>
+</main>
+</body>
+</html>

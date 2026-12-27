@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Deletion | Tackle for Android</title>
+<style>
+:root{color-scheme:light dark;--ink:#241f2a;--paper:#fffbff;--accent:#7e295a}
+@media(prefers-color-scheme:dark){:root{--ink:#f5eaf2;--paper:#1e191f;--accent:#ffafd6}}
+body{margin:auto;padding:2rem 6% 4rem;max-width:44rem;background:var(--paper);color:var(--ink);font:1.06rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;letter-spacing:-.025em}h2{margin-top:2em;font-size:1.4rem}
+a,header strong{color:var(--accent)}a{text-underline-offset:.18em}
+header{border-bottom:1px solid currentColor;padding-bottom:1rem}li{margin:.6em 0}
+</style>
+</head>
+<body>
+<header>
+<strong>Tackle for Android</strong>
+<h1>Account Deletion</h1>
+<p>Last updated <time datetime="2026-12-28">December 28, 2026</time></p>
+<p>Tackle has no separate account. You can delete your Mastodon account on your server&#8217;s website without installing Tackle. If you only want to stop using Tackle, you can keep your account.</p>
+<nav aria-label="Deletion options"><ul>
+<li><a href="#account">Permanently delete your Mastodon account</a></li>
+<li><a href="#request">Request deletion of support emails</a></li>
+<li><a href="#device">Delete device data and keep your Mastodon account</a></li>
+</ul></nav>
+</header>
+<main>
+<h2 id="account">Delete your Mastodon account</h2>
+<p><strong>Deletion is permanent and affects every app you use with this account.</strong> Your username may become unavailable for reuse. If you want a copy of your data, request an archive from your server and download it before continuing.</p>
+<p><strong>From Tackle</strong> — Open your profile → App settings → Privacy &amp; Data → Delete Mastodon account. Check the server name and select “Open deletion page”. Your browser opens the server’s form and may ask you to sign in. Opening the page does not delete anything. If the form is unavailable, return to Tackle and choose “Account settings”.</p>
+<p><strong>Without Tackle</strong> — You can start and complete the process in a browser.</p>
+<ol>
+<li>Find the server name after the last @ in your full handle. For example, the server for <code>@alex@social.example</code> is <code>social.example</code>.</li>
+<li>Open your own server’s website in a browser. Verify the domain and sign in.</li>
+<li>Go to <strong>Settings → Account</strong>. Scroll to the account deletion section, open the deletion form and follow the server’s confirmation steps.</li>
+</ol>
+<p>If you cannot sign in or the option is missing, use the administrator contact on your server’s About page to request account and data deletion. The server operator controls the account and can verify ownership. See <a href="https://docs.joinmastodon.org/user/moving/">Mastodon’s account deletion instructions</a>.</p>
+<p>Deletion removes your profile and posts from your home server and ends access to that account. Processing times and retention of backups, security logs or moderation records depend on your server’s policies. Other servers, recipients and search engines may retain copies. The Tackle developer cannot delete these copies or close your server account for you.</p>
+<h2 id="request">Request deletion of support emails</h2>
+<p><a href="mailto:info@sedsoftware.com?subject=Tackle%20support%20email%20deletion">Email info@sedsoftware.com to request deletion of support correspondence</a>. If possible, write from the address you used to contact support and include the subject or approximate date of the exchange.</p>
+<p>The developer can delete identifiable correspondence from the support mailbox, subject to any records needed to resolve an open request or meet legal obligations. You may be asked to verify that the correspondence is yours.</p>
+<p>Your email address or Mastodon handle alone cannot be used to locate and delete a push registration, Firebase installation or crash report. The developer cannot remotely clear your device. Never send passwords, login codes, tokens, installation secrets or private keys.</p>
+<h2 id="device">Delete data from this device</h2>
+<p><strong>Your Mastodon account, posts, follows and conversations stay on your server.</strong> This action applies to Tackle data on this Android device, including saved settings and cached records from previous accounts. It signs you out.</p>
+<ol>
+<li>While signed in and online, open your profile → App settings → Privacy &amp; Data. Do this before logging out or uninstalling so Tackle can use its saved credentials.</li>
+<li>Choose “Delete data from this device”, read the warning and confirm with “Delete device data”.</li>
+<li>Tackle tries to cancel the matching Mastodon push subscription, remove the relay registration, delete the Firebase Cloud Messaging (FCM) token and Firebase installation ID, discard unsent crash reports and revoke access to your server.</li>
+<li>When local cleanup succeeds, Tackle returns to sign-in. It clears credentials, push keys, settings, cached server and emoji records, image caches and private temporary files. It also releases persistent access to files you selected.</li>
+</ol>
+<h3>If a step fails</h3>
+<p>If you see “Some requests are unconfirmed”, reconnect and retry. Tackle skips confirmed steps. If the app closes during cleanup, reopen it to resume. If local deletion fails, retry to finish.</p>
+<p><strong>“Finish local cleanup” removes the credentials needed to retry.</strong> Remote records may remain and pending crash reports may still be on the device. You can revoke remaining access in your server’s authorized applications settings. Do this also if you have already uninstalled Tackle.</p>
+<p>To free up space and stay signed in, select “Clear image cache” in Privacy &amp; Data. Ordinary logout ends the session and attempts to disconnect push and revoke access. Neither logout nor uninstalling performs the full deletion procedure.</p>
+<h2>What may remain and for how long</h2>
+<ul>
+<li><strong>Push registrations.</strong> When you turn off push or log out, Tackle may keep a private retry record with a session hash, server and relay addresses, a random installation ID and the relay secret. Tackle retries outstanding revocation when you enable push again. Full local cleanup clears this record even when remote removal is unconfirmed. There is no confirmed expiry period for abandoned relay records or backups.</li>
+<li><strong>Crash reports.</strong> Tackle requests deletion of unsent reports without sending them. The SDK does not confirm physical removal. Reports already sent cannot be recalled. Google starts removing Crashlytics stack traces, extracted minidump data and associated identifiers after 90 days.</li>
+<li><strong>Firebase installation ID.</strong> Tackle requests deletion of this ID after FCM token deletion succeeds. For Cloud Messaging, Google keeps the ID until an API deletion request and removes it from live and backup systems within 180 days of that request. Firebase may assign a new ID. Turning off push alone does not start this deletion period.</li>
+<li><strong>Other data.</strong> Original attachments, exported files, Android notification permission, browser sessions, existing backups and support emails remain separate. Local deletion clears app records without securely overwriting storage. Empty database files and internal session counters may remain.</li>
+</ul>
+<p>See <a href="https://firebase.google.com/support/privacy">Firebase’s retention information</a> for more details.</p>
+</main>
+<footer>
+<hr>
+<p>Tackle for Android · Sergey V. · <a href="mailto:info@sedsoftware.com">info@sedsoftware.com</a></p>
+<nav aria-label="Related pages"><a href="https://sedsoftware.com/docs/tackle-policy.html">Privacy Policy</a> · <a href="child-safety-standards.html">Child Safety Standards</a> · <a href="account-deletion.html">Account Deletion</a></nav>
+</footer>
+</body>
+</html>
