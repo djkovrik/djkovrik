@@ -17,14 +17,14 @@ header{border-bottom:1px solid currentColor;padding-bottom:1rem}li{margin:.6em 0
 <header>
 <strong>Tackle for Android</strong>
 <h1>Privacy Policy</h1>
-<p>Last updated <time datetime="2026-12-28">December 28, 2026</time></p>
+<p>Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
 <p>This policy covers Tackle (com.sedsoftware.tackle), developed by Sergey V. Tackle is an independent third-party client and is not affiliated with or endorsed by Mastodon GmbH or Mastodon Inc.</p>
-<a href="#controls">Manage or delete data</a> · <a href="#contact">Contact the developer</a>
+<a href="#ads">Startup ads and your choices</a> · <a href="#controls">Manage or delete data</a> · <a href="#contact">Contact the developer</a>
 </header>
 <main>
 <h2>Who handles your data?</h2>
 <p>You choose a Mastodon server. Its operator manages your account, stores your social content and sets its own rules for retention, moderation and federation. Check that server’s privacy policy before signing in. You do not need a separate Tackle account.</p>
-<p>Tackle sends requests to your server to provide the features you use. Additional services include media hosts, a notification relay and Google Firebase as described below. Tackle does not sell personal data, show its own ads or use Google Analytics for Firebase.</p>
+<p>Tackle sends requests to your server to provide the features you use. Other services include media hosts, a notification relay, Google Firebase, a region check service and the Yandex Advertising Network. Tackle does not use Google Analytics for Firebase.</p>
 <h2>Signing in and using your server</h2>
 <ul>
 <li>When you enter a server address, Tackle contacts it to check its capabilities and register the client. Sign-in and registration take place through your server. An invitation code may be passed to it. Tackle receives OAuth authorization data and stores a token to act on your behalf within the permissions you grant. Enter your password only on a sign-in page you trust.</li>
@@ -36,6 +36,21 @@ header{border-bottom:1px solid currentColor;padding-bottom:1rem}li{margin:.6em 0
 <h2>Connections and storage</h2>
 <p>Servers, media and thumbnail hosts and other services you contact can receive your IP address, request time, requested resource and technical headers. Loading media can contact a host other than your server. Translation requests may involve your server’s translation provider. Websites you open and apps you choose to share with handle data under their own policies. Providers may process data in other countries.</p>
 <p>Tackle uses HTTPS for server sign-in and the push relay. The app stores credentials, preferences, server and emoji records, temporary files and image caches on your device. These may remain until replaced or cleared. Tackle’s Android backup and device transfer rules exclude shared preferences, databases and internal app files. These rules do not erase existing backups or downloads you saved elsewhere.</p>
+<h2 id="ads">Startup ads and your choices</h2>
+<p>Tackle may show one ad from the Yandex Advertising Network while the app starts. It skips the first three launches from the app icon and shows at most one ad per 24 hours across all accounts on this installation. If the ad is not ready when loading ends, Tackle skips it. Tackle does not insert ads into timelines, profiles or posts.</p>
+<h3>How Tackle checks whether to ask you</h3>
+<p>Before starting the Yandex Mobile Ads SDK, Tackle checks whether your region requires a choice. If there is no current result on your device, Tackle contacts a separate region service shared with BagCue over HTTPS. The service uses the public IP address of your connection to estimate your country. A VPN or a change of network can affect the result. Tackle sends no Mastodon credentials, account details, installation ID, advertising ID or GPS coordinates with this request.</p>
+<p>The service returns whether consent is required, a policy version, a response format version and an expiry time. Tackle stores these four values on your device until the result expires, for up to 72 hours. The result contains neither your IP address nor your country. If you travel, the previous result may still apply until it expires.</p>
+<h3>When Tackle may request an ad</h3>
+<ul>
+<li><strong>If a choice is required,</strong> Tackle asks “Allow ads at startup?” before starting the ad SDK. Choosing “Allow” permits ad requests on future eligible launches. Choosing “Decline” or closing the initial prompt without a choice keeps the SDK off while a choice is required. You can still use Tackle. If the policy version changes, Tackle asks again when required.</li>
+<li><strong>If the service says no choice is required,</strong> Tackle may request an ad without prompting, even if you previously declined in another region. It does not tell Yandex that you consented.</li>
+<li><strong>If the check fails</strong> and there is no current result, Tackle may request an ad without prompting unless you previously declined. This applies to timeouts, service errors and invalid responses. Tackle tells Yandex that consent has not been given and does not cache the error.</li>
+</ul>
+<p><strong>To change your choice or withdraw consent,</strong> open your profile → App settings → Privacy &amp; Data → Ads at startup and choose “Allow” or “Decline”. This option appears while a current region result requires a choice. Tackle saves your choice and the policy version on the device across accounts and sign-outs until you change it or delete the local data. Withdrawal updates the running SDK and applies to future requests. It cannot undo earlier processing.</p>
+<h3>What Yandex receives</h3>
+<p>When the SDK runs, Yandex may process your IP address, technical details about your device and app, and ad events such as impressions and clicks to select and deliver ads and measure their performance. Tackle disables location tracking and app analytics reporting in the SDK and removes the Android advertising ID permission. Tackle does not provide your Mastodon token, posts, messages or search terms to Yandex for ad targeting.</p>
+<p>A request sent without a positive consent signal can still involve data processing. For details about how Yandex uses and retains data and how to exercise your rights, see the <a href="https://yandex.com/legal/confidential/en/">Yandex Privacy Policy</a>.</p>
 <h2>Optional push notifications</h2>
 <p>Turning on push registers your device with Google Firebase Cloud Messaging (FCM). Android notification permission alone does not subscribe you. Your server receives a delivery endpoint, subscription key material and alert preferences. The relay processes an installation ID, a registration secret for authenticating requests, an FCM token, the server’s public key, a routing address, encrypted payloads and delivery metadata. Tackle does not give the relay your Mastodon access token or private decryption key.</p>
 <p>FCM routes encrypted notification data or a refresh signal to the device. Opening the generic reminder loads notifications from your server. Tackle does not include your email address or Mastodon handle in relay registration.</p>
@@ -48,7 +63,7 @@ header{border-bottom:1px solid currentColor;padding-bottom:1rem}li{margin:.6em 0
 <p>Open your profile → App settings → Privacy &amp; Data. Links to this policy and the deletion instructions are also available before sign-in.</p>
 <ul>
 <li><strong>Clear image cache</strong> removes temporary images and keeps you signed in. Logging out ends the session and attempts to revoke access and disconnect push. Other local data may remain.</li>
-<li><strong>Delete data from this device</strong> signs you out. Tackle attempts to cancel the matching push subscription and relay registration, delete the FCM token and Firebase installation ID, discard pending crash reports and revoke OAuth access. Crashlytics does not confirm physical removal of pending reports. Tackle clears credentials, settings, cached data across accounts, private temporary files and saved access to selected files.</li>
+<li><strong>Delete data from this device</strong> signs you out. Tackle attempts to cancel the matching push subscription and relay registration, delete the FCM token and Firebase installation ID, discard pending crash reports and revoke OAuth access. Crashlytics does not confirm physical removal of pending reports. Tackle clears credentials, settings, cached data across accounts, private temporary files and saved access to selected files. This also clears the region result and your ad choice. Tackle keeps the startup count (up to three) and the time of the last ad shown to enforce display limits.</li>
 <li><strong>Delete Mastodon account</strong> opens your server’s deletion page in a browser. Only the server can close your account. Device cleanup leaves your server account, posts, follows and conversations intact. Other servers and recipients may retain copies after account deletion.</li>
 <li>You can request access to, correction of or deletion of support correspondence by emailing the developer. If possible, write from the same address and include the subject or approximate date. Verification may be needed. Your email address or Mastodon handle alone cannot identify a push registration, Firebase installation or crash report for deletion. Do not send passwords, tokens, installation secrets or private keys. See <a href="account-deletion.html">Account Deletion</a> for step-by-step instructions.</li>
 </ul>
